@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Registration System</h2>
+
+        <?php if (!empty($message)): ?>
+        <div class="alert <?php echo $messageClass; ?>">
+            <?php echo $message; ?>
+        </div>
+        <?php endif; ?>
+
+        <div class="card">
+            <h3>Register New Student</h3>
+            <form action="index.php" method="POST">
+                <div class="form-group">
+                    <label for="student_name">Full Name:</label>
+                    <input type="text" id="student_name" name="student_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student_number">Student Number:</label>
+                    <input type="text" id="student_number" name="student_number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="year_of_study">Year of Study:</label>
+                    <input type="number" id="year_of_study" name="year_of_study" min="1" max="7" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="batch_name">Batch Name:</label>
+                    <input type="text" id="batch_name" name="batch_name" placeholder="e.g., CS 2026" required>
+                </div>
+
+                <button type="submit" name="register" class="btn">Register Student</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <div class="card">
+            <h3>Registered Students</h3>
+            <?php if (count($students) > 0): ?>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Student Number</th>
+                            <th>Year</th>
+                            <th>Batch</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($students as $student): ?>
+                        <tr>
+                            <td>
+                                <?php echo htmlspecialchars($student['id']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($student['student_name']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($student['email']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($student['student_number']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($student['year_of_study']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($student['batch_name']); ?>
+                            </td>
+                            <td>
+                                <a href="index.php?delete_id=<?php echo $student['id']; ?>" class="btn-delete"
+                                    onclick="return confirm('Are you sure you want to delete this record?');">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        <?php foreach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php else: ?>
+            <p class="no-records">No students registered yet.</p>
+            <?php endif; ?>
+        </div>
+    </div>
+
+</body>
+
+</html>
